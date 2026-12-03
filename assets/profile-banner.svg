@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title description">
+  <title id="title">你好，我是 kydon-buddy</title>
+  <desc id="description">一幅带有缓慢流动的紫蓝渐变、闪烁星光和旋转轨道的动态个人主页横幅。</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10142d"/>
+      <stop offset=".52" stop-color="#211943"/>
+      <stop offset="1" stop-color="#102d48"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset=".52" stop-color="#42d9ff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .haze { animation: drift 12s ease-in-out infinite alternate; }
+      .haze-two { animation-delay: -6s; }
+      .star { animation: twinkle 3s ease-in-out infinite; }
+      .orbit { transform-origin: 790px 150px; animation: turn 24s linear infinite; }
+      .orbit-reverse { transform-origin: 790px 150px; animation: turn 32s linear infinite reverse; }
+      .title { font: 700 42px 'Segoe UI', 'Noto Sans SC', sans-serif; fill: #f8fafc; }
+      .subtitle { font: 16px 'Segoe UI', 'Noto Sans SC', sans-serif; fill: #cbd5e1; }
+      .eyebrow { font: 600 12px 'Segoe UI', sans-serif; letter-spacing: 3px; fill: #67e8f9; }
+      @keyframes drift {
+        from { transform: translate(-18px, 8px) scale(.96); }
+        to { transform: translate(22px, -12px) scale(1.08); }
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: .25; transform: scale(.75); }
+        50% { opacity: 1; transform: scale(1.2); }
+      }
+      @keyframes turn { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      }
+    </style>
+  </defs>
+
+  <rect width="960" height="300" rx="24" fill="url(#sky)"/>
+  <ellipse class="haze" cx="230" cy="70" rx="290" ry="180" fill="url(#haze)"/>
+  <ellipse class="haze haze-two" cx="780" cy="250" rx="260" ry="170" fill="url(#haze)"/>
+
+  <g fill="#e0f2fe">
+    <circle class="star" cx="76" cy="58" r="2" style="animation-delay:-.4s"/>
+    <circle class="star" cx="360" cy="42" r="1.5" style="animation-delay:-1.7s"/>
+    <circle class="star" cx="438" cy="246" r="2" style="animation-delay:-.8s"/>
+    <circle class="star" cx="565" cy="72" r="1.5" style="animation-delay:-2.2s"/>
+    <circle class="star" cx="911" cy="83" r="2" style="animation-delay:-1.1s"/>
+    <circle class="star" cx="892" cy="230" r="1.5" style="animation-delay:-2.6s"/>
+    <circle class="star" cx="160" cy="238" r="1.5" style="animation-delay:-1.4s"/>
+    <circle class="star" cx="690" cy="267" r="2" style="animation-delay:-.6s"/>
+  </g>
+
+  <g fill="none" stroke="url(#glow)" opacity=".55">
+    <ellipse class="orbit" cx="790" cy="150" rx="102" ry="38" stroke-width="1.2"/>
+    <ellipse class="orbit-reverse" cx="790" cy="150" rx="102" ry="38" stroke-width="1.2" transform="rotate(58 790 150)"/>
+  </g>
+  <g class="orbit" filter="url(#soft-glow)">
+    <circle cx="892" cy="150" r="4" fill="#67e8f9"/>
+  </g>
+  <g class="orbit-reverse" filter="url(#soft-glow)">
+    <circle cx="790" cy="112" r="3" fill="#c4b5fd"/>
+  </g>
+
+  <g transform="translate(78 88)">
+    <text class="eyebrow" y="0">A LITTLE CORNER OF CURIOSITY</text>
+    <text class="title" y="62">你好，我是 kydon-buddy</text>
+    <rect x="0" y="84" width="72" height="3" rx="2" fill="url(#glow)"/>
+    <text class="subtitle" y="124">保持好奇，持续创造，让每一次尝试都闪闪发光。</text>
+  </g>
+</svg>
